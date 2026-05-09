@@ -1,0 +1,113 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Dashboard — TaskTracker{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>My Task Tracker</h1>
+            <p>{{ today|date:"l, F j, Y" }}</p>
+        </div>
+        <a href="/task/create/" class="btn btn-primary">＋ New Main Task</a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-value">{{ total_tasks }}</div>
+            <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" style="color:#22c55e">{{ active_tasks }}</div>
+            <div class="stat-label">Active Tasks</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" style="color:#f59e0b">{{ today_done }}/{{ today_total }}</div>
+            <div class="stat-label">Today's Completions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" style="color:#818cf8">
+                {% if today_total > 0 %}{{ today_done|floatformat:0 }}{% else %}0{% endif %}%
+            </div>
+            <div class="stat-label">Today's Progress</div>
+        </div>
+    </div>
+
+    <!-- TASK CARDS -->
+    {% if main_tasks %}
+    <div class="grid-2">
+        {% for task in main_tasks %}
+        {% with status=task.start_date|date:"Y-m-d" %}
+        <div class="card" style="border-top: 3px solid {{ task.color }}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+                <div>
+                    <h2 style="font-size:1.1rem; margin-bottom:4px;">{{ task.title }}</h2>
+                    <p style="color:var(--text-muted); font-size:0.82rem;">
+                        📅 {{ task.start_date|date:"M d, Y" }} → {{ task.end_date|date:"M d, Y" }}
+                        &nbsp;·&nbsp; ⏱ {{ task.duration_display }}
+                    </p>
+                </div>
+                {% if task.start_date <= today and task.end_date >= today %}
+                    <span class="badge badge-active">Active</span>
+                {% elif task.start_date > today %}
+                    <span class="badge badge-upcoming">Upcoming</span>
+                {% else %}
+                    <span class="badge badge-ended">Ended</span>
+                {% endif %}
+            </div>
+
+            {% if task.description %}
+            <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:14px;">{{ task.description }}</p>
+            {% endif %}
+
+            <!-- Subtasks list -->
+            <div style="margin-bottom:14px;">
+                {% for subtask in task.subtasks.all %}
+                <div style="display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">
+                    <span style="color:{{ task.color }}; font-size:0.8rem;">▸</span>
+                    <span style="font-size:0.88rem;">{{ subtask.title }}</span>
+                    <span style="margin-left:auto; font-size:0.78rem; color:var(--text-muted);">{{ subtask.completion_percentage }}%</span>
+                </div>
+                {% empty %}
+                <p style="color:var(--text-muted); font-size:0.85rem; font-style:italic;">No subtasks yet</p>
+                {% endfor %}
+            </div>
+
+            <!-- Progress -->
+            <div style="margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">
+                    <span>Completion</span>
+                    <span style="color:{{ task.color }}; font-weight:600;">{{ task.completion_percentage }}%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:{{ task.completion_percentage }}%; background:{{ task.color }};"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+                    <span>Timeline Progress</span>
+                    <span>{{ task.progress_percentage }}%</span>
+                </div>
+                <div class="progress-bar" style="margin-top:4px;">
+                    <div class="progress-fill" style="width:{{ task.progress_percentage }}%; background: var(--surface2); border: 1px solid {{ task.color }};"></div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="/task/{{ task.pk }}/" class="btn btn-primary btn-sm">📅 View Calendar</a>
+                <a href="/task/{{ task.pk }}/day/{{ today|date:'Y-m-d' }}/" class="btn btn-secondary btn-sm">✅ Today's Log</a>
+                <a href="/task/{{ task.pk }}/edit/" class="btn btn-secondary btn-sm">✏️ Edit</a>
+            </div>
+        </div>
+        {% endwith %}
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card" style="text-align:center; padding:60px 24px;">
+        <div style="font-size:3rem; margin-bottom:16px;">🎯</div>
+        <h2 style="margin-bottom:8px;">No tasks yet</h2>
+        <p style="color:var(--text-muted); margin-bottom:24px;">Create your first task to start tracking your daily progress</p>
+        <a href="/task/create/" class="btn btn-primary">＋ Create First Task</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

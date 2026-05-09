@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — TaskTracker</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0f1117; --surface: #1a1d2e; --surface2: #252840;
+            --border: #2e3256; --text: #e2e8f0; --text-muted: #8892a4;
+            --accent: #6366f1; --accent2: #818cf8;
+        }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .auth-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px; width: 100%; max-width: 420px; }
+        .brand { text-align: center; margin-bottom: 28px; }
+        .brand-icon { font-size: 2.5rem; margin-bottom: 8px; }
+        .brand h1 { font-size: 1.5rem; font-weight: 700; color: var(--accent2); }
+        .brand p { color: var(--text-muted); font-size: 0.88rem; margin-top: 4px; }
+        .form-group { margin-bottom: 14px; }
+        label { display: block; margin-bottom: 5px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+        input[type="text"], input[type="password"] { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 10px 14px; font-size: 0.9rem; transition: border-color 0.2s; }
+        input:focus { outline: none; border-color: var(--accent); }
+        .help-text { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+        .btn { display: block; width: 100%; padding: 11px; border-radius: 8px; border: none; font-size: 0.95rem; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; transition: all 0.2s; margin-top: 8px; }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: var(--accent2); }
+        .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); margin-top: 10px; }
+        .alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.85rem; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+        .divider { text-align: center; color: var(--text-muted); font-size: 0.82rem; margin: 14px 0; }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+        <div class="brand">
+            <div class="brand-icon">🎯</div>
+            <h1>Create Account</h1>
+            <p>Start tracking your daily goals</p>
+        </div>
+
+        {% if form.errors %}
+        <div class="alert">
+            {% for field, errors in form.errors.items %}
+                {% for error in errors %}{{ error }}<br>{% endfor %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                <div class="help-text">{{ field.help_text }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Create Account →</button>
+        </form>
+
+        <div class="divider">— already have an account? —</div>
+        <a href="/login/" class="btn btn-secondary">Login</a>
+    </div>
+
+    <style>
+        /* Style Django's auto-generated inputs */
+        #id_username, #id_password1, #id_password2 {
+            width: 100%; background: #252840; border: 1px solid #2e3256;
+            border-radius: 8px; color: #e2e8f0; padding: 10px 14px; font-size: 0.9rem;
+        }
+        #id_username:focus, #id_password1:focus, #id_password2:focus {
+            outline: none; border-color: #6366f1;
+        }
+    </style>
+</body>
+</html>

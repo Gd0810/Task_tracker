@@ -1,0 +1,670 @@
+================================================================================
+          TASKTRACKER — 3 COMPLETE PLANS WITH DAILY SUBTASK STEPS
+================================================================================
+  How to use: Create each block below as a Main Task in TaskTracker,
+  then add each numbered subtask. Every day, open Today's Log and tick
+  the checkboxes. Watch your calendar go green!
+================================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PLAN 1 — LEARN PYTHON (2 MONTHS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  MAIN TASK A: Python Foundations
+  ─────────────────────────────────
+  Color        : #f59e0b  (amber)
+  Start Date   : 2025-06-01
+  End Date     : 2025-06-30
+  Duration     : 30 days (Month 1)
+  Goal         : Master Python basics from scratch
+
+  SUBTASKS (tick all 4 every day):
+  ┌────┬───────────────────────────────┬────────────────────────────────────────┐
+  │ #  │ Subtask Title                 │ What to do each day                    │
+  ├────┼───────────────────────────────┼────────────────────────────────────────┤
+  │ 1  │ Read 1 concept                │ Study one topic for 20 min             │
+  │ 2  │ Write 10 lines of code        │ Type a working snippet manually        │
+  │ 3  │ Solve 1 easy exercise         │ exercism.io or codewars.com            │
+  │ 4  │ Write what you learned        │ 1 paragraph in notes                   │
+  └────┴───────────────────────────────┴────────────────────────────────────────┘
+
+  DAILY TOPIC SCHEDULE — MONTH 1:
+  Day 01 → Variables & data types
+  Day 02 → Strings & string methods
+  Day 03 → Lists (create, index, slice)
+  Day 04 → Lists (append, remove, sort)
+  Day 05 → Tuples
+  Day 06 → Dictionaries (basics)
+  Day 07 → Dictionaries (methods, loops)
+  Day 08 → Sets
+  Day 09 → if / elif / else
+  Day 10 → for loops
+  Day 11 → while loops
+  Day 12 → Functions (def, return)
+  Day 13 → *args and **kwargs
+  Day 14 → Scope (local, global)
+  Day 15 → List comprehensions
+  Day 16 → Dict comprehensions
+  Day 17 → File I/O (read, write)
+  Day 18 → Exception handling (try/except)
+  Day 19 → try / except / finally
+  Day 20 → Modules and import
+  Day 21 → os module
+  Day 22 → math & random modules
+  Day 23 → datetime module
+  Day 24 → f-strings & formatting
+  Day 25 → enumerate & zip
+  Day 26 → map & filter
+  Day 27 → Lambda functions
+  Day 28 → Sorting (sorted, key=)
+  Day 29 → Review: write a mini calculator
+  Day 30 → Review: build a contact book CLI
+
+  ─────────────────────────────────────────────────────────────────────────────
+
+  MAIN TASK B: Python Intermediate & Projects
+  ────────────────────────────────────────────
+  Color        : #6366f1  (indigo)
+  Start Date   : 2025-07-01
+  End Date     : 2025-07-30
+  Duration     : 30 days (Month 2)
+  Goal         : OOP, libraries, real projects, GitHub habit
+
+  SUBTASKS (tick all 5 every day):
+  ┌────┬───────────────────────────────┬────────────────────────────────────────┐
+  │ #  │ Subtask Title                 │ What to do each day                    │
+  ├────┼───────────────────────────────┼────────────────────────────────────────┤
+  │ 1  │ Read / watch 1 concept        │ Study one topic below for 30 min       │
+  │ 2  │ Work on daily project         │ Add 1 feature or fix 1 bug             │
+  │ 3  │ Solve 1 medium exercise       │ codewars / leetcode medium             │
+  │ 4  │ Review yesterday's code       │ Re-read & refactor (10 min)            │
+  │ 5  │ Git commit                    │ Push today's work to GitHub            │
+  └────┴───────────────────────────────┴────────────────────────────────────────┘
+
+  DAILY TOPIC SCHEDULE — MONTH 2:
+  Day 01 → OOP: classes & objects
+  Day 02 → __init__, self, attributes
+  Day 03 → Instance vs class variables
+  Day 04 → Methods (instance methods)
+  Day 05 → Inheritance
+  Day 06 → super()
+  Day 07 → Dunder/magic methods (__str__, __repr__)
+  Day 08 → @property decorator
+  Day 09 → @staticmethod & @classmethod
+  Day 10 → Custom decorators
+  Day 11 → Generators & yield
+  Day 12 → Iterators & __iter__
+  Day 13 → Context managers (with statement)
+  Day 14 → Regular expressions (re module)
+  Day 15 → json module
+  Day 16 → csv module
+  Day 17 → requests library (HTTP GET)
+  Day 18 → Working with APIs
+  Day 19 → Virtual environments & pip
+  Day 20 → unittest basics
+  Day 21 → pytest basics
+  Day 22 → Type hints & annotations
+  Day 23 → Dataclasses
+  Day 24 → collections module (Counter, defaultdict)
+  Day 25 → Project sprint: To-do CLI app
+  Day 26 → Project sprint: Weather fetcher (API)
+  Day 27 → Project sprint: Quiz game (OOP)
+  Day 28 → Project sprint: Expense tracker (CSV)
+  Day 29 → Final review & code cleanup
+  Day 30 → README + push all projects to GitHub
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PLAN 2 — MUTTON BIRYANI MASTERY (15 DAYS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  MAIN TASK: Master Mutton Biryani
+  ──────────────────────────────────
+  Color        : #ef4444  (red/spice)
+  Start Date   : 2025-06-01
+  End Date     : 2025-06-15
+  Duration     : 15 days
+  Goal         : Learn to cook restaurant-quality Mutton Biryani step by step,
+                 building one skill at a time before the full cook on Day 15.
+
+  SUBTASKS (tick all 4 every day):
+  ┌────┬────────────────────────────────┬───────────────────────────────────────┐
+  │ #  │ Subtask Title                  │ What to do each day                   │
+  ├────┼────────────────────────────────┼───────────────────────────────────────┤
+  │ 1  │ Study today's skill            │ Read the day's topic below (15 min)   │
+  │ 2  │ Practise or prepare ingredient │ Do the hands-on task for that day     │
+  │ 3  │ Taste & note feedback          │ Write what worked / what to improve   │
+  │ 4  │ Watch 1 biryani video          │ YouTube — observe a pro technique     │
+  └────┴────────────────────────────────┴───────────────────────────────────────┘
+
+  15-DAY STEP-BY-STEP SCHEDULE:
+
+  ┌──────┬──────────────────────────────────────────────────────────────────────┐
+  │ DAY  │ SKILL + DETAILED STEPS                                               │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  1   │ INGREDIENTS KNOWLEDGE                                                │
+  │      │ Learn every ingredient by name:                                      │
+  │      │  • 500g mutton (bone-in shoulder/leg pieces, 2-inch chunks)         │
+  │      │  • 2 cups basmati rice (aged, long grain)                            │
+  │      │  • 2 large onions (for fried onions / birista)                       │
+  │      │  • 1 cup yogurt (full fat, whisked)                                  │
+  │      │  • Whole spices: 4 cloves, 2 cardamom, 1 cinnamon stick,            │
+  │      │    2 bay leaves, 1 star anise, 1 tsp shah jeera                     │
+  │      │  • Ground spices: 1 tsp red chilli powder, 1 tsp coriander          │
+  │      │    powder, 1/2 tsp turmeric, 1 tsp garam masala                     │
+  │      │  • 2 tbsp ginger-garlic paste                                        │
+  │      │  • Fresh mint leaves, coriander leaves                               │
+  │      │  • Saffron (pinch soaked in 2 tbsp warm milk)                        │
+  │      │  • 4 tbsp ghee + 3 tbsp oil                                          │
+  │      │  • Salt to taste                                                     │
+  │      │ Task: Visit store, buy and arrange all ingredients on a tray.        │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  2   │ BIRISTA — CRISPY FRIED ONIONS                                        │
+  │      │ This is the soul of biryani. Practice only this today.               │
+  │      │  Step 1: Slice 2 onions thin & uniform (use mandoline if possible)  │
+  │      │  Step 2: Spread on kitchen towel, pat completely dry (30 min)        │
+  │      │  Step 3: Heat oil in a wide pan — test with one onion slice first   │
+  │      │  Step 4: Fry on medium flame, stirring constantly                    │
+  │      │  Step 5: When golden brown (not dark brown), remove immediately     │
+  │      │  Step 6: Spread on paper towel — they crisp up as they cool         │
+  │      │ Common mistake: Turning heat high = burnt outside, raw inside.       │
+  │      │ Task: Fry 1 batch. Note the colour, texture, time taken.             │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  3   │ MUTTON MARINADE                                                       │
+  │      │ Marinating properly = tender, flavourful meat.                       │
+  │      │  Step 1: Wash mutton pieces, make 2-3 deep cuts in each piece       │
+  │      │  Step 2: In a large bowl add: 1 cup whisked yogurt                  │
+  │      │  Step 3: Add 2 tbsp ginger-garlic paste, mix well                   │
+  │      │  Step 4: Add all ground spices + 1 tsp garam masala                 │
+  │      │  Step 5: Add half the birista (fried onions from Day 2)             │
+  │      │  Step 6: Add half the mint & coriander, 1 tbsp ghee                 │
+  │      │  Step 7: Mix mutton into marinade, coat every piece                 │
+  │      │  Step 8: Cover and refrigerate — minimum 4 hours, ideally overnight │
+  │      │ Task: Marinate 500g mutton today. Leave overnight.                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  4   │ PERFECT BASMATI RICE — PARBOILING                                    │
+  │      │ Rice must be 70% cooked before layering — not more, not less.        │
+  │      │  Step 1: Wash rice 4-5 times until water runs clear                 │
+  │      │  Step 2: Soak in cold water for 30 minutes                           │
+  │      │  Step 3: Boil a large pot of water (at least 3x the rice volume)    │
+  │      │  Step 4: Add whole spices to water: 2 bay leaves, 2 cardamom,       │
+  │      │           1 cinnamon, 4 cloves, 1 tsp shah jeera, 1 tbsp salt       │
+  │      │  Step 5: Add drained rice to boiling water                           │
+  │      │  Step 6: Cook until 70% done — grain should break with resistance   │
+  │      │           (usually 5-6 minutes from boiling)                         │
+  │      │  Step 7: Drain in a colander immediately, spread to stop cooking    │
+  │      │ Task: Cook a test batch of 1 cup rice. Check 70% texture carefully. │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  5   │ MUTTON GRAVY (MASALA BASE)                                            │
+  │      │ This is what goes under the rice in the pot.                         │
+  │      │  Step 1: Heat 3 tbsp oil + 1 tbsp ghee in heavy-bottom pot          │
+  │      │  Step 2: Add whole spices — let them splutter (30 sec)               │
+  │      │  Step 3: Add sliced onions, fry until golden brown                   │
+  │      │  Step 4: Add ginger-garlic paste — cook 2 min until raw smell goes  │
+  │      │  Step 5: Add marinated mutton, stir well on high flame 3 min        │
+  │      │  Step 6: Lower flame, cover and cook 20-25 min (mutton releases     │
+  │      │           water — do not add water yet)                              │
+  │      │  Step 7: Check — mutton should be 80% cooked, gravy should be thick │
+  │      │  Step 8: Adjust salt, add a squeeze of lemon                         │
+  │      │ Task: Cook mutton gravy only. Taste and note the flavour balance.    │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  6   │ DUM TECHNIQUE — SEALING & STEAMING                                   │
+  │      │ Dum = slow steam-cooking sealed in a pot. This finishes the biryani. │
+  │      │  Method A (Dough seal): Make a stiff dough with flour & water.       │
+  │      │    Press dough rope around the pot rim, press lid down firmly.       │
+  │      │  Method B (Foil seal): Double-layer aluminium foil, press tightly.  │
+  │      │  Flame setup:                                                         │
+  │      │    - High flame 5 minutes (build steam)                              │
+  │      │    - Very low flame 20-25 minutes (finish cooking)                   │
+  │      │    - OR place pot on a tawa/flat pan to diffuse heat                 │
+  │      │ Task: Practice sealing a pot with dough today (no cooking needed).   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  7   │ SAFFRON & GARNISH PREP                                                │
+  │      │ These finishing touches separate home-cook from restaurant quality.  │
+  │      │  Saffron milk: Crush a pinch of saffron, soak in 3 tbsp warm milk   │
+  │      │  for 15 min — it turns deep orange and fragrant                      │
+  │      │  Rose water: 1 tbsp sprinkled over top layer adds floral aroma       │
+  │      │  Kewra water: 1/2 tsp for authentic Mughlai flavour (optional)       │
+  │      │  Caramelised onion: Fry remaining birista, keep ready                │
+  │      │  Fresh herbs: Wash and roughly chop mint + coriander                 │
+  │      │  Ghee: Have 2 tbsp melted ghee ready to drizzle on top layer         │
+  │      │ Task: Prepare all garnishes. Store in small bowls.                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  8   │ LAYERING TECHNIQUE                                                    │
+  │      │ Correct layering = distinct rice grain flavour and colour bands.     │
+  │      │  Layer 1 (Bottom): All the mutton gravy spread evenly                │
+  │      │  Layer 2: Half the parboiled rice spread over mutton                 │
+  │      │  Layer 3: Sprinkle half the birista, mint, coriander on rice         │
+  │      │  Layer 4: Drizzle half saffron milk over the rice                    │
+  │      │  Layer 5: Remaining rice on top                                      │
+  │      │  Layer 6: Remaining birista, herbs on top                            │
+  │      │  Layer 7: Saffron milk + rose water drizzled on top                  │
+  │      │  Layer 8: 2 tbsp melted ghee drizzled over everything                │
+  │      │  Then: Seal with dough or foil immediately before steam escapes.     │
+  │      │ Task: Practice the layering order from memory (no cooking — just     │
+  │      │       recite & write it out in correct sequence).                    │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  9   │ RAITA — THE PERFECT SIDE                                              │
+  │      │ Biryani without raita is incomplete. Learn both versions.            │
+  │      │  Boondi Raita:                                                        │
+  │      │    1 cup yogurt + 1/2 cup boondi (soaked 5 min, squeezed dry)        │
+  │      │    + 1/2 tsp roasted cumin powder + salt + chopped coriander         │
+  │      │  Cucumber Raita:                                                      │
+  │      │    1 cup yogurt + 1 grated cucumber (squeeze out water first)        │
+  │      │    + 1/2 tsp cumin powder + pinch of chilli + salt + mint            │
+  │      │ Task: Make one raita, refrigerate, taste after 30 min.               │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 10   │ COOK BIRYANI — FIRST ATTEMPT                                          │
+  │      │ Combine all skills learned so far. Full cook:                        │
+  │      │  9:00 AM  — Marinate mutton (use yesterday's marinade if prepped)    │
+  │      │  1:00 PM  — Fry birista, set aside                                   │
+  │      │  1:30 PM  — Cook mutton gravy (Day 5 steps)                          │
+  │      │  2:00 PM  — Parboil rice (Day 4 steps)                               │
+  │      │  2:20 PM  — Layer the biryani (Day 8 steps)                          │
+  │      │  2:25 PM  — Seal pot, dum cook (Day 6 steps)                         │
+  │      │  2:55 PM  — Rest sealed pot 10 min before opening                   │
+  │      │  3:05 PM  — Open, serve, taste                                       │
+  │      │ Task: Cook full biryani. Score yourself: rice texture, mutton        │
+  │      │       tenderness, flavour depth, colour. Note what to improve.       │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 11   │ DIAGNOSE & FIX — COMMON PROBLEMS                                     │
+  │      │ Review your Day 10 notes and fix one problem today:                  │
+  │      │  Rice mushy?    → You overcooked parboiling. Stop at 65% next time. │
+  │      │  Rice undercooked? → Parboil to 75%, add 2 tbsp water before dum.   │
+  │      │  Mutton tough?  → Cook gravy longer before layering (30+ min).       │
+  │      │  Lacking flavour? → More salt in rice water + more whole spices.     │
+  │      │  No aroma?      → Add more saffron, rose water, or kewra water.      │
+  │      │  Dry biryani?   → Add 3-4 tbsp water over rice before sealing.       │
+  │      │  Bottom burnt?  → Use a tawa under the pot for dum.                  │
+  │      │ Task: Cook only the problem component (e.g. just rice, or just       │
+  │      │       mutton gravy) and test your fix.                               │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 12   │ SPICE BALANCING & FLAVOUR PROFILES                                   │
+  │      │ Learn to adjust the biryani to your taste profile.                  │
+  │      │  Richer: Add more ghee, a pinch of mace (javitri)                   │
+  │      │  Spicier: Add green chillies to gravy layer                          │
+  │      │  Milder: Reduce chilli powder, add more yogurt to marinade           │
+  │      │  More aroma: Increase whole spices in rice water                     │
+  │      │  Deeper colour: More birista + more saffron                          │
+  │      │ Task: Cook a small test batch of mutton gravy with your personal     │
+  │      │       spice adjustment from above list. Taste vs original.           │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 13   │ TIMING & WORKFLOW MASTERY                                             │
+  │      │ Great biryani = all components ready at the same time.               │
+  │      │  Write out YOUR kitchen's timetable working backwards from serve:   │
+  │      │    Serve at 2:00 PM                                                  │
+  │      │    1:55 PM — Rest pot                                                │
+  │      │    1:30 PM — Start dum                                               │
+  │      │    1:20 PM — Layer                                                   │
+  │      │    1:00 PM — Parboil rice (runs parallel with layering prep)         │
+  │      │   12:30 PM — Cook gravy                                              │
+  │      │   12:00 PM — Fry birista                                             │
+  │      │    8:00 AM — Start marinade                                           │
+  │      │ Task: Write your own timetable for your kitchen. Time each step      │
+  │      │       with a stopwatch today.                                         │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 14   │ COOK FOR SOMEONE ELSE                                                 │
+  │      │ Teaching or cooking for others sharpens every skill.                 │
+  │      │  Step 1: Explain the recipe to someone (family/friend)               │
+  │      │  Step 2: Cook the full biryani using all your improvements           │
+  │      │  Step 3: Serve with raita, sliced onions, lemon wedges              │
+  │      │  Step 4: Ask for honest feedback on: rice, mutton, flavour, aroma    │
+  │      │ Task: Full cook for at least 2 people. Get scored out of 10.         │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 15   │ FINAL COOK — MASTER BIRYANI                                           │
+  │      │ Your final assessment cook. No notes, no help — from memory.         │
+  │      │  Checklist before you start:                                          │
+  │      │  [ ] Mutton marinated overnight                                       │
+  │      │  [ ] All whole spices measured and ready                              │
+  │      │  [ ] Rice washed and soaking                                          │
+  │      │  [ ] Onions sliced for birista                                        │
+  │      │  [ ] Saffron soaking in milk                                          │
+  │      │  [ ] Herbs washed and chopped                                         │
+  │      │  [ ] Dough or foil ready to seal                                      │
+  │      │  [ ] Tawa placed on stove for dum                                    │
+  │      │  Execute full cook from memory. Serve. You are now a Biryani Cook.   │
+  └──────┴──────────────────────────────────────────────────────────────────────┘
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PLAN 3 — GYM WORKOUT (1 MONTH)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  MAIN TASK: 30-Day Gym Transformation
+  ──────────────────────────────────────
+  Color        : #22c55e  (green)
+  Start Date   : 2025-06-01
+  End Date     : 2025-06-30
+  Duration     : 30 days (1 month)
+  Goal         : Build full-body strength, discipline, and gym habit
+
+  NOTE ON REST DAYS: Days 7, 14, 21, 28 are rest days.
+  Still tick your subtasks on rest days — rest is part of training!
+
+  SUBTASKS (tick all 5 every day):
+  ┌────┬────────────────────────────────┬───────────────────────────────────────┐
+  │ #  │ Subtask Title                  │ What to do each day                   │
+  ├────┼────────────────────────────────┼───────────────────────────────────────┤
+  │ 1  │ Complete today's workout       │ Follow the day's exercise plan below  │
+  │ 2  │ 10-min warm-up done            │ Treadmill walk / jumping jacks / skip │
+  │ 3  │ Drink 3L water today           │ Track your water intake               │
+  │ 4  │ Protein meal after workout     │ Eggs / chicken / paneer / protein     │
+  │ 5  │ Log reps & weights             │ Write sets/reps/weight in a notebook  │
+  └────┴────────────────────────────────┴───────────────────────────────────────┘
+
+  WORKOUT SPLIT:
+  ─────────────
+  Monday    → CHEST + TRICEPS
+  Tuesday   → BACK + BICEPS
+  Wednesday → LEGS + GLUTES
+  Thursday  → SHOULDERS + TRAPS
+  Friday    → FULL BODY / COMPOUND
+  Saturday  → CORE + CARDIO
+  Sunday    → REST (stretch, walk, hydrate)
+
+  ════════════════════════════════════════════════════════════════════════════════
+  WEEK 1 (Days 1–7) — LEARN THE MOVEMENTS
+  Focus: Form over weight. Use light weights and get the technique right.
+  ════════════════════════════════════════════════════════════════════════════════
+
+  ┌──────┬──────────────────────────────────────────────────────────────────────┐
+  │ DAY  │ WORKOUT DETAILS                                                      │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  1   │ CHEST + TRICEPS (Light — learn form)                                 │
+  │      │  Flat Bench Press         3 sets × 10 reps  (light bar or dumbbells) │
+  │      │  Incline Dumbbell Press   3 sets × 12 reps                           │
+  │      │  Cable Chest Fly          3 sets × 12 reps                           │
+  │      │  Tricep Pushdown          3 sets × 12 reps                           │
+  │      │  Overhead Tricep Ext      3 sets × 12 reps                           │
+  │      │  Duration: ~50 min  │  Rest between sets: 60–90 sec                 │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  2   │ BACK + BICEPS (Light — learn form)                                   │
+  │      │  Lat Pulldown             3 sets × 12 reps                           │
+  │      │  Seated Cable Row         3 sets × 12 reps                           │
+  │      │  Single-arm Dumbbell Row  3 sets × 10 reps each side                │
+  │      │  Face Pull                3 sets × 15 reps                           │
+  │      │  Dumbbell Bicep Curl      3 sets × 12 reps                           │
+  │      │  Hammer Curl              3 sets × 12 reps                           │
+  │      │  Duration: ~55 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  3   │ LEGS + GLUTES                                                         │
+  │      │  Bodyweight Squat         2 sets × 20 reps  (warm up knees)          │
+  │      │  Leg Press                3 sets × 15 reps                           │
+  │      │  Dumbbell Lunges          3 sets × 10 reps each leg                  │
+  │      │  Leg Extension            3 sets × 12 reps                           │
+  │      │  Leg Curl                 3 sets × 12 reps                           │
+  │      │  Calf Raise               3 sets × 20 reps                           │
+  │      │  Duration: ~60 min  │  Most important: keep back straight on squat  │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  4   │ SHOULDERS + TRAPS                                                     │
+  │      │  Dumbbell Shoulder Press  3 sets × 12 reps                           │
+  │      │  Lateral Raise            3 sets × 15 reps  (light — feel the burn)  │
+  │      │  Front Raise              3 sets × 12 reps                           │
+  │      │  Rear Delt Fly            3 sets × 15 reps                           │
+  │      │  Dumbbell Shrug (traps)   3 sets × 15 reps                           │
+  │      │  Duration: ~45 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  5   │ FULL BODY COMPOUND                                                    │
+  │      │  Deadlift                 3 sets × 8 reps   (light — form focus)     │
+  │      │  Barbell Back Squat       3 sets × 10 reps                           │
+  │      │  Bench Press              3 sets × 10 reps                           │
+  │      │  Pull-ups or Lat Pulldown 3 sets × 8 reps                            │
+  │      │  Overhead Press           3 sets × 10 reps                           │
+  │      │  Duration: ~65 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  6   │ CORE + CARDIO                                                         │
+  │      │  Plank                    3 sets × 30 sec hold                       │
+  │      │  Crunches                 3 sets × 20 reps                           │
+  │      │  Leg Raises               3 sets × 15 reps                           │
+  │      │  Russian Twists           3 sets × 20 reps                           │
+  │      │  Cardio: Treadmill jog    20 min at moderate pace                    │
+  │      │  Duration: ~45 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  7   │ REST DAY                                                               │
+  │      │  No gym. Still tick all subtasks:                                    │
+  │      │  [ ] 20 min walk outside                                              │
+  │      │  [ ] Full body stretch (10 min YouTube stretch video)                │
+  │      │  [ ] Drink 3L water                                                  │
+  │      │  [ ] Eat high-protein meal                                            │
+  │      │  [ ] Log how your body feels (soreness, energy level)                │
+  └──────┴──────────────────────────────────────────────────────────────────────┘
+
+  ════════════════════════════════════════════════════════════════════════════════
+  WEEK 2 (Days 8–14) — ADD WEIGHT (5–10% more than Week 1)
+  Focus: Progressive overload begins. Add one more set per exercise.
+  ════════════════════════════════════════════════════════════════════════════════
+
+  ┌──────┬──────────────────────────────────────────────────────────────────────┐
+  │ DAY  │ WORKOUT DETAILS                                                      │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  8   │ CHEST + TRICEPS (add weight)                                          │
+  │      │  Flat Bench Press         4 sets × 10 reps  (+5kg from Day 1)        │
+  │      │  Incline Dumbbell Press   4 sets × 10 reps                           │
+  │      │  Pec Deck / Cable Fly     3 sets × 12 reps                           │
+  │      │  Tricep Dips              3 sets × 10 reps  (bodyweight or assisted) │
+  │      │  Skull Crushers           3 sets × 10 reps                           │
+  │      │  Duration: ~55 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │  9   │ BACK + BICEPS (add weight)                                            │
+  │      │  Barbell Row              4 sets × 10 reps                           │
+  │      │  Lat Pulldown             4 sets × 10 reps  (add 5kg)                │
+  │      │  Seated Cable Row         3 sets × 10 reps                           │
+  │      │  Face Pull                3 sets × 15 reps                           │
+  │      │  Barbell Curl             4 sets × 10 reps                           │
+  │      │  Concentration Curl       3 sets × 12 reps                           │
+  │      │  Duration: ~60 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 10   │ LEGS + GLUTES (add weight)                                            │
+  │      │  Barbell Back Squat       4 sets × 10 reps  (add weight from Day 3)  │
+  │      │  Romanian Deadlift        3 sets × 10 reps  (great for hamstrings)   │
+  │      │  Leg Press                4 sets × 12 reps                           │
+  │      │  Walking Lunges           3 sets × 12 reps each leg                  │
+  │      │  Leg Curl                 3 sets × 12 reps                           │
+  │      │  Calf Raise               4 sets × 20 reps                           │
+  │      │  Duration: ~65 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 11   │ SHOULDERS + TRAPS (add weight)                                        │
+  │      │  Barbell Overhead Press   4 sets × 10 reps                           │
+  │      │  Dumbbell Lateral Raise   4 sets × 12 reps                           │
+  │      │  Arnold Press             3 sets × 10 reps                           │
+  │      │  Rear Delt Cable Fly      3 sets × 15 reps                           │
+  │      │  Barbell Shrug            4 sets × 12 reps                           │
+  │      │  Duration: ~50 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 12   │ FULL BODY + INCREASE INTENSITY                                        │
+  │      │  Deadlift                 4 sets × 6 reps   (increase weight)        │
+  │      │  Front Squat              3 sets × 8 reps                            │
+  │      │  Incline Bench Press      3 sets × 10 reps                           │
+  │      │  Pull-ups                 4 sets × max reps                          │
+  │      │  Push Press               3 sets × 8 reps                            │
+  │      │  Duration: ~70 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 13   │ CORE + CARDIO (increase duration)                                     │
+  │      │  Weighted Plank           3 sets × 45 sec                            │
+  │      │  Hanging Leg Raises       3 sets × 12 reps                           │
+  │      │  Cable Crunch             3 sets × 15 reps                           │
+  │      │  Ab Wheel Rollout         3 sets × 10 reps                           │
+  │      │  Cardio: Treadmill run    25 min at faster pace                      │
+  │      │  Duration: ~50 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 14   │ REST DAY (same as Day 7 protocol)                                     │
+  │      │  20 min walk + full stretch + 3L water + protein meal + body log     │
+  └──────┴──────────────────────────────────────────────────────────────────────┘
+
+  ════════════════════════════════════════════════════════════════════════════════
+  WEEK 3 (Days 15–21) — PUSH HARDER (increase sets + reduce rest time)
+  Focus: Rest between sets drops to 45–60 sec. Add 1 more set each exercise.
+  ════════════════════════════════════════════════════════════════════════════════
+
+  ┌──────┬──────────────────────────────────────────────────────────────────────┐
+  │ DAY  │ WORKOUT DETAILS                                                      │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 15   │ CHEST + TRICEPS (heavier, shorter rest)                               │
+  │      │  Flat Bench Press         5 sets × 8 reps                            │
+  │      │  Incline Barbell Press    4 sets × 8 reps                            │
+  │      │  Dumbbell Flyes           4 sets × 12 reps                           │
+  │      │  Close-grip Bench Press   4 sets × 10 reps  (hits triceps hard)      │
+  │      │  Tricep Pushdown          4 sets × 12 reps                           │
+  │      │  Dips                     3 sets × max reps                          │
+  │      │  Duration: ~65 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 16   │ BACK + BICEPS (heavier, shorter rest)                                 │
+  │      │  Deadlift                 4 sets × 6 reps   (main lift today)        │
+  │      │  Wide-grip Pull-ups       4 sets × 8 reps                            │
+  │      │  T-bar Row                4 sets × 10 reps                           │
+  │      │  Straight-arm Pulldown    3 sets × 12 reps                           │
+  │      │  EZ-bar Curl              4 sets × 10 reps                           │
+  │      │  Incline Dumbbell Curl    3 sets × 12 reps                           │
+  │      │  Duration: ~65 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 17   │ LEGS + GLUTES (heavier)                                               │
+  │      │  Back Squat               5 sets × 6 reps   (main lift today)        │
+  │      │  Hack Squat               4 sets × 10 reps                           │
+  │      │  Romanian Deadlift        4 sets × 10 reps                           │
+  │      │  Leg Press                4 sets × 15 reps  (dropset on last set)    │
+  │      │  Leg Curl                 4 sets × 12 reps                           │
+  │      │  Calf Raise               5 sets × 20 reps                           │
+  │      │  Duration: ~70 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 18   │ SHOULDERS + TRAPS (heavier)                                           │
+  │      │  Seated Military Press    5 sets × 8 reps                            │
+  │      │  Lateral Raise            5 sets × 12 reps  (superset with front)    │
+  │      │  Front Raise (superset)   5 sets × 12 reps                           │
+  │      │  Cable Rear Delt Fly      4 sets × 15 reps                           │
+  │      │  Heavy Barbell Shrug      5 sets × 10 reps                           │
+  │      │  Duration: ~60 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 19   │ FULL BODY — MAX EFFORT                                                │
+  │      │  Deadlift                 5 sets × 5 reps   (near max weight)        │
+  │      │  Squat                    5 sets × 5 reps                            │
+  │      │  Bench Press              5 sets × 5 reps                            │
+  │      │  Weighted Pull-ups        4 sets × 6 reps                            │
+  │      │  Overhead Press           4 sets × 8 reps                            │
+  │      │  Duration: ~75 min  │  Rest: 2 min between heavy sets               │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 20   │ CORE + HIIT CARDIO                                                    │
+  │      │  Core Circuit (3 rounds, 30 sec each, no rest within circuit):       │
+  │      │    Plank → Side Plank L → Side Plank R → Crunches → Leg Raises       │
+  │      │    → Mountain Climbers → Russian Twists → Ab Wheel                   │
+  │      │  Rest 90 sec between circuits                                        │
+  │      │  HIIT: 20 sec sprint / 40 sec walk × 10 rounds on treadmill          │
+  │      │  Duration: ~50 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 21   │ REST DAY (same protocol — walk, stretch, log, hydrate)                │
+  └──────┴──────────────────────────────────────────────────────────────────────┘
+
+  ════════════════════════════════════════════════════════════════════════════════
+  WEEK 4 (Days 22–28) — PEAK WEEK (maximum intensity)
+  Focus: Hit your 1-rep max on big lifts. Test how far you've come.
+  ════════════════════════════════════════════════════════════════════════════════
+
+  ┌──────┬──────────────────────────────────────────────────────────────────────┐
+  │ DAY  │ WORKOUT DETAILS                                                      │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 22   │ CHEST + TRICEPS — PEAK                                                │
+  │      │  Flat Bench Press         Work up to 1 Rep Max                       │
+  │      │  Then drop to 70%: 4 sets × 8 reps                                   │
+  │      │  Incline Dumbbell Press   4 sets × 10 reps                           │
+  │      │  Cable Crossover          4 sets × 15 reps                           │
+  │      │  Tricep Superset:         Pushdown + Overhead Ext 4 sets × 12 each   │
+  │      │  Duration: ~65 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 23   │ BACK + BICEPS — PEAK                                                  │
+  │      │  Deadlift                 Work up to 1 Rep Max                       │
+  │      │  Then: 4 sets × 5 reps at 80%                                        │
+  │      │  Weighted Pull-ups        4 sets × max reps                          │
+  │      │  Pendlay Row              4 sets × 8 reps                            │
+  │      │  Bicep Peak: Drag Curl    4 sets × 10 reps                           │
+  │      │  21s Curl (7+7+7)         3 sets                                     │
+  │      │  Duration: ~70 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 24   │ LEGS — PEAK                                                           │
+  │      │  Back Squat               Work up to 1 Rep Max                       │
+  │      │  Then: 4 sets × 6 reps at 75%                                        │
+  │      │  Bulgarian Split Squat    4 sets × 10 reps each leg                  │
+  │      │  Leg Press (heavy)        5 sets × 10 reps                           │
+  │      │  Leg Curl                 4 sets × 12 reps                           │
+  │      │  Seated Calf Raise        5 sets × 20 reps                           │
+  │      │  Duration: ~70 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 25   │ SHOULDERS — PEAK                                                      │
+  │      │  Overhead Press           Work up to 1 Rep Max                       │
+  │      │  Then: 4 sets × 8 reps at 75%                                        │
+  │      │  Giant Set (4 rounds):    Lateral Raise × 12                         │
+  │      │                           Front Raise × 12                           │
+  │      │                           Rear Delt Fly × 15                         │
+  │      │                           Shrug × 15                                 │
+  │      │  Duration: ~60 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 26   │ FULL BODY — STRENGTH TEST                                             │
+  │      │  Record your 5-rep max on all 5 big lifts:                           │
+  │      │  Bench Press / Deadlift / Squat / Overhead Press / Barbell Row       │
+  │      │  Compare to Week 1 weights — see your progress!                      │
+  │      │  Duration: ~80 min (take full rest between attempts)                 │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 27   │ CORE + LONG CARDIO                                                    │
+  │      │  Full core circuit (4 rounds)                                        │
+  │      │  Cardio: 30 min steady-state (treadmill, bike, or rowing)            │
+  │      │  Duration: ~55 min                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 28   │ REST DAY (deload — easy walk, foam roll, celebrate progress)          │
+  └──────┴──────────────────────────────────────────────────────────────────────┘
+
+  ════════════════════════════════════════════════════════════════════════════════
+  DAYS 29–30 — REVIEW & PLAN NEXT MONTH
+  ════════════════════════════════════════════════════════════════════════════════
+
+  ┌──────┬──────────────────────────────────────────────────────────────────────┐
+  │ DAY  │ ACTIVITY                                                             │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 29   │ ACTIVE RECOVERY                                                       │
+  │      │  Light yoga or stretching — 30 min                                   │
+  │      │  Take progress photos (compare to Day 1)                             │
+  │      │  Measure: chest, waist, arms, thighs                                 │
+  │      │  Review your workout log notebook                                    │
+  ├──────┼──────────────────────────────────────────────────────────────────────┤
+  │ 30   │ PLAN MONTH 2                                                          │
+  │      │  In TaskTracker: create a new Main Task "Gym Month 2"                │
+  │      │  Upgrade subtasks for Month 2:                                       │
+  │      │    [ ] Complete today's workout                                       │
+  │      │    [ ] 15-min warm-up done                                            │
+  │      │    [ ] Drink 3.5L water today                                        │
+  │      │    [ ] Eat protein within 30 min post-workout                        │
+  │      │    [ ] Log reps & weights                                             │
+  │      │    [ ] Sleep 7+ hours (add this as new subtask)                      │
+  └──────┴──────────────────────────────────────────────────────────────────────┘
+
+  QUICK NUTRITION GUIDE (to go with gym plan):
+  ─────────────────────────────────────────────
+  Pre-workout  (1hr before)  : Banana + peanut butter / oats + egg whites
+  Post-workout (30 min after): Whey protein shake OR 3 boiled eggs + rice
+  Daily protein target       : 1.6–2g per kg of bodyweight
+  Avoid                      : Fried food, sugar drinks, skipping meals
+  Sleep                      : 7–8 hours minimum (muscle grows during sleep)
+
+
+================================================================================
+  HOW TO ENTER ALL 3 PLANS INTO TASKTRACKER
+================================================================================
+
+  Step 1 : Go to http://127.0.0.1:8000  and register / login
+  Step 2 : Click "+ New Main Task"
+  Step 3 : Enter the title, color, start date, and end date from each plan
+  Step 4 : Save the task
+  Step 5 : Click "+ Add Subtask" and add each subtask one by one
+  Step 6 : Repeat for all 4 main tasks (Python×2, Biryani, Gym)
+  Step 7 : Every evening, click "Today's Log" on each active task
+  Step 8 : Tick each subtask checkbox you completed
+  Step 9 : Watch your calendar fill up green day by day!
+  Step 10: Check Analytics page weekly to spot which habits you are missing
+
+  CALENDAR COLOR MEANING:
+  ✅ Green  = All subtasks ticked — perfect day
+  🟡 Yellow = Some done — partial effort
+  🔴 Red    = Nothing ticked — missed day
+  ⬜ Grey   = Future day (not yet)
+
+================================================================================
+  END OF PLANS
+================================================================================

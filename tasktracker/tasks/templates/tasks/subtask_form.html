@@ -1,0 +1,59 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Add Subtask — {{ task.title }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:520px;">
+    <div style="margin-bottom:24px;">
+        <a href="/task/{{ task.pk }}/" style="color:var(--text-muted); text-decoration:none; font-size:0.85rem;">← Back to {{ task.title }}</a>
+        <h1 style="margin-top:10px; font-size:1.5rem; font-weight:700;">Add Subtask</h1>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">
+            Adding to: <span style="color:{{ task.color }}; font-weight:600;">{{ task.title }}</span>
+        </p>
+    </div>
+
+    <div class="card">
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="alert alert-error">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}{{ error }}<br>{% endfor %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label>Subtask Title *</label>
+                {{ form.title }}
+            </div>
+
+            <div class="form-group">
+                <label>Description <span style="color:var(--text-muted); font-weight:400;">(optional)</span></label>
+                {{ form.description }}
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:8px;">
+                <button type="submit" class="btn btn-primary">Add Subtask</button>
+                <a href="/task/{{ task.pk }}/" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Existing subtasks -->
+    {% if task.subtasks.all %}
+    <div class="card" style="margin-top:20px;">
+        <h3 style="font-size:0.95rem; font-weight:600; margin-bottom:12px; color:var(--text-muted);">Existing subtasks</h3>
+        {% for st in task.subtasks.all %}
+        <div class="subtask-item" style="border-left-color:{{ task.color }};">
+            <div class="subtask-info">
+                <div class="subtask-title">{{ st.title }}</div>
+                {% if st.description %}<div class="subtask-desc">{{ st.description }}</div>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,300 @@
+{% extends 'tasks/base.html' %}
+{% load task_extras %}
+
+{% block title %}{{ task.title }} — TaskTracker{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div class="page-header">
+        <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+                <div style="width:14px; height:14px; border-radius:50%; background:{{ task.color }};"></div>
+                <h1>{{ task.title }}</h1>
+            </div>
+            <p>📅 {{ task.start_date|date:"M d, Y" }} → {{ task.end_date|date:"M d, Y" }} &nbsp;·&nbsp; ⏱ {{ task.duration_display }} &nbsp;·&nbsp; {{ task.subtasks.count }} subtask{{ task.subtasks.count|pluralize }}</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="/task/{{ task.pk }}/day/{{ today|date:'Y-m-d' }}/" class="btn btn-primary">✅ Log Today</a>
+            <a href="/task/{{ task.pk }}/subtask/add/" class="btn btn-secondary">＋ Add Subtask</a>
+            <a href="/task/{{ task.pk }}/edit/" class="btn btn-secondary">✏️ Edit</a>
+            <a href="/task/{{ task.pk }}/delete/" class="btn btn-danger">🗑 Delete</a>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row" style="margin-bottom:24px;">
+        <div class="stat-card">
+            <div class="stat-value" style="color:{{ task.color }}">{{ task.completion_percentage }}%</div>
+            <div class="stat-label">Overall Completion</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ task.progress_percentage }}%</div>
+            <div class="stat-label">Time Elapsed</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" style="color:#22c55e">{{ task.total_days }}</div>
+            <div class="stat-label">Total Days</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" style="color:#f59e0b">{{ task.subtasks.count }}</div>
+            <div class="stat-label">Subtasks</div>
+        </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 340px; gap:24px; align-items:start;">
+
+        <!-- LEFT: Calendar + Charts -->
+        <div>
+            <!-- CALENDAR -->
+            <div class="card" style="margin-bottom:24px;">
+                <div class="calendar-header">
+                    <a href="?year={{ prev_year }}&month={{ prev_month }}" class="btn btn-secondary btn-sm">‹ Prev</a>
+                    <h3 style="font-size:1.1rem; font-weight:700;">{{ month_name }} {{ year }}</h3>
+                    <a href="?year={{ next_year }}&month={{ next_month }}" class="btn btn-secondary btn-sm">Next ›</a>
+                </div>
+
+                <div class="cal-grid">
+                    <!-- Day names -->
+                    <div class="cal-day-name">Sun</div>
+                    <div class="cal-day-name">Mon</div>
+                    <div class="cal-day-name">Tue</div>
+                    <div class="cal-day-name">Wed</div>
+                    <div class="cal-day-name">Thu</div>
+                    <div class="cal-day-name">Fri</div>
+                    <div class="cal-day-name">Sat</div>
+
+                    <!-- Days -->
+                    {% for week in calendar_data %}
+                        {% for cell in week %}
+                            {% if cell is None %}
+                            <div class="cal-cell empty"></div>
+                            {% elif not cell.in_range %}
+                            <div class="cal-cell out-range">
+                                <span class="day-num" style="color:var(--text-muted);">{{ cell.day }}</span>
+                            </div>
+                            {% elif cell.is_future %}
+                            <a href="/task/{{ task.pk }}/day/{{ cell.date|date:'Y-m-d' }}/"
+                               class="cal-cell {% if cell.is_today %}today{% endif %}"
+                               style="background:var(--surface2); text-decoration:none; color:var(--text-muted);">
+                                <span class="day-num">{{ cell.day }}</span>
+                                <span style="font-size:0.65rem; margin-top:2px; color:var(--text-muted);">future</span>
+                            </a>
+                            {% else %}
+                                {% if cell.total > 0 %}
+                                    {% if cell.completed == cell.total %}
+                                    <a href="/task/{{ task.pk }}/day/{{ cell.date|date:'Y-m-d' }}/"
+                                       class="cal-cell full {% if cell.is_today %}today{% endif %}"
+                                       title="{{ cell.completed }}/{{ cell.total }} done" style="text-decoration:none; color:var(--text);">
+                                        <span class="day-num">{{ cell.day }}</span>
+                                        <span style="font-size:1rem;">✅</span>
+                                    </a>
+                                    {% elif cell.completed > 0 %}
+                                    <a href="/task/{{ task.pk }}/day/{{ cell.date|date:'Y-m-d' }}/"
+                                       class="cal-cell partial {% if cell.is_today %}today{% endif %}"
+                                       title="{{ cell.completed }}/{{ cell.total }} done" style="text-decoration:none; color:var(--text);">
+                                        <span class="day-num">{{ cell.day }}</span>
+                                        <span style="font-size:0.7rem; color:var(--warning);">{{ cell.completed }}/{{ cell.total }}</span>
+                                    </a>
+                                    {% else %}
+                                    <a href="/task/{{ task.pk }}/day/{{ cell.date|date:'Y-m-d' }}/"
+                                       class="cal-cell empty-day {% if cell.is_today %}today{% endif %}"
+                                       title="0/{{ cell.total }} done" style="text-decoration:none; color:var(--text);">
+                                        <span class="day-num">{{ cell.day }}</span>
+                                        <span style="font-size:0.7rem; color:var(--danger);">✗</span>
+                                    </a>
+                                    {% endif %}
+                                {% else %}
+                                <a href="/task/{{ task.pk }}/day/{{ cell.date|date:'Y-m-d' }}/"
+                                   class="cal-cell {% if cell.is_today %}today{% endif %}"
+                                   style="background:var(--surface2); text-decoration:none; color:var(--text);">
+                                    <span class="day-num">{{ cell.day }}</span>
+                                </a>
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+
+                <!-- Legend -->
+                <div style="display:flex; gap:16px; margin-top:16px; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:6px; font-size:0.78rem; color:var(--text-muted);">
+                        <div style="width:12px; height:12px; border-radius:3px; background:rgba(34,197,94,0.2);"></div> All done
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; font-size:0.78rem; color:var(--text-muted);">
+                        <div style="width:12px; height:12px; border-radius:3px; background:rgba(245,158,11,0.15);"></div> Partial
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; font-size:0.78rem; color:var(--text-muted);">
+                        <div style="width:12px; height:12px; border-radius:3px; background:rgba(239,68,68,0.1);"></div> Missed
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; font-size:0.78rem; color:var(--text-muted);">
+                        <div style="width:12px; height:12px; border-radius:3px; border:1px solid {{ task.color }};"></div> Today
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAILY COMPLETION CHART -->
+            <div class="card" style="margin-bottom:24px;">
+                <h3 style="margin-bottom:16px; font-size:1rem; font-weight:600;">📈 Daily Completion Rate (Last 30 Days)</h3>
+                <div class="chart-container" style="height:220px;">
+                    <canvas id="dailyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- SUBTASK PROGRESS CHART -->
+            <div class="card">
+                <h3 style="margin-bottom:16px; font-size:1rem; font-weight:600;">📊 Subtask Completion Overview</h3>
+                <div class="chart-container" style="height:220px;">
+                    <canvas id="subtaskChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Subtasks Panel -->
+        <div>
+            <div class="card" style="margin-bottom:16px;">
+                <div class="section-header">
+                    <h2>Subtasks</h2>
+                    <a href="/task/{{ task.pk }}/subtask/add/" class="btn btn-primary btn-sm">＋ Add</a>
+                </div>
+
+                {% for item in subtask_stats %}
+                <div style="background:var(--surface2); border-radius:10px; padding:14px; margin-bottom:10px; border-left:3px solid {{ task.color }};">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+                        <div>
+                            <div style="font-weight:600; font-size:0.92rem;">{{ item.subtask.title }}</div>
+                            {% if item.subtask.description %}
+                            <div style="color:var(--text-muted); font-size:0.78rem; margin-top:2px;">{{ item.subtask.description }}</div>
+                            {% endif %}
+                        </div>
+                        <form method="post" action="/subtask/{{ item.subtask.pk }}/delete/" style="margin:0;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this subtask?')" style="padding:2px 8px; font-size:0.75rem;">✕</button>
+                        </form>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:4px;">
+                        <span>{{ item.done }} days completed</span>
+                        <span style="color:{{ task.color }}; font-weight:600;">{{ item.pct }}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width:{{ item.pct }}%; background:{{ task.color }};"></div>
+                    </div>
+                </div>
+                {% empty %}
+                <p style="color:var(--text-muted); font-size:0.88rem; text-align:center; padding:20px 0;">
+                    No subtasks yet.<br>Add subtasks to start tracking!
+                </p>
+                {% endfor %}
+            </div>
+
+            <!-- Quick Log Today -->
+            <div class="card" style="border:1px solid {{ task.color }}40;">
+                <h3 style="margin-bottom:12px; font-size:0.95rem; font-weight:600;">⚡ Quick Actions</h3>
+                <a href="/task/{{ task.pk }}/day/{{ today|date:'Y-m-d' }}/" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:8px; background:{{ task.color }};">
+                    ✅ Log Today — {{ today|date:"M d" }}
+                </a>
+                <a href="/analytics/" class="btn btn-secondary" style="width:100%; justify-content:center;">
+                    📊 View Analytics
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const taskColor = '{{ task.color }}';
+const chartDates = {{ chart_dates|safe }};
+const chartCompletion = {{ chart_completion|safe }};
+const subtaskStats = [
+    {% for item in subtask_stats %}
+    { label: '{{ item.subtask.title|escapejs }}', pct: {{ item.pct }} },
+    {% endfor %}
+];
+
+// Daily Line Chart
+const dailyCtx = document.getElementById('dailyChart').getContext('2d');
+new Chart(dailyCtx, {
+    type: 'line',
+    data: {
+        labels: chartDates,
+        datasets: [{
+            label: 'Completion %',
+            data: chartCompletion,
+            borderColor: taskColor,
+            backgroundColor: taskColor + '22',
+            borderWidth: 2.5,
+            pointRadius: 3,
+            pointBackgroundColor: taskColor,
+            fill: true,
+            tension: 0.4,
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { color: '#8892a4', callback: v => v + '%' },
+                grid: { color: '#2e3256' }
+            },
+            x: {
+                ticks: { color: '#8892a4', maxRotation: 45, font: { size: 10 } },
+                grid: { color: '#2e3256' }
+            }
+        },
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: { label: ctx => ctx.parsed.y + '% completed' }
+            }
+        }
+    }
+});
+
+// Subtask Bar Chart
+const subtaskCtx = document.getElementById('subtaskChart').getContext('2d');
+new Chart(subtaskCtx, {
+    type: 'bar',
+    data: {
+        labels: subtaskStats.map(s => s.label),
+        datasets: [{
+            label: 'Completion %',
+            data: subtaskStats.map(s => s.pct),
+            backgroundColor: subtaskStats.map((_, i) => {
+                const alpha = ['cc', 'aa', '88', '66', '44'];
+                return taskColor + (alpha[i % alpha.length] || 'aa');
+            }),
+            borderColor: taskColor,
+            borderWidth: 1,
+            borderRadius: 6,
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { color: '#8892a4', callback: v => v + '%' },
+                grid: { color: '#2e3256' }
+            },
+            x: {
+                ticks: { color: '#8892a4' },
+                grid: { display: false }
+            }
+        },
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: { label: ctx => ctx.parsed.y + '% completed' }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

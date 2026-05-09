@@ -1,0 +1,210 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Analytics — TaskTracker{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>📊 Analytics</h1>
+            <p>Your overall progress across all tasks</p>
+        </div>
+        <a href="/" class="btn btn-secondary">← Dashboard</a>
+    </div>
+
+    <!-- Weekly Trend -->
+    <div class="card" style="margin-bottom:24px;">
+        <h2 style="font-size:1rem; font-weight:600; margin-bottom:16px;">📅 This Week's Completion Rate</h2>
+        <div class="chart-container" style="height:200px;">
+            <canvas id="weeklyChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Per-task completion circles -->
+    <div class="section-header">
+        <h2>Task Breakdown</h2>
+    </div>
+
+    {% if tasks %}
+    <div class="grid-2" style="margin-bottom:24px;">
+        {% for task in tasks %}
+        <div class="card" style="border-left:4px solid {{ task.color }};">
+            <div style="display:flex; align-items:center; gap:14px;">
+                <!-- Donut placeholder -->
+                <div style="position:relative; width:80px; height:80px; flex-shrink:0;">
+                    <canvas id="donut-{{ task.pk }}" width="80" height="80"></canvas>
+                    <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:700; color:{{ task.color }};">
+                        {{ task.completion_percentage }}%
+                    </div>
+                </div>
+                <div style="flex:1;">
+                    <h3 style="font-size:1rem; font-weight:600; margin-bottom:4px;">{{ task.title }}</h3>
+                    <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:8px;">
+                        {{ task.start_date|date:"M d" }} → {{ task.end_date|date:"M d, Y" }} · {{ task.duration_display }}
+                    </p>
+                    <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:4px;">
+                        Completion: <span style="color:{{ task.color }}; font-weight:600;">{{ task.completion_percentage }}%</span>
+                    </div>
+                    <div class="progress-bar" style="margin-bottom:6px;">
+                        <div class="progress-fill" style="width:{{ task.completion_percentage }}%; background:{{ task.color }};"></div>
+                    </div>
+                    <div style="font-size:0.78rem; color:var(--text-muted);">
+                        Timeline: {{ task.progress_percentage }}% elapsed
+                    </div>
+                    <div class="progress-bar" style="height:4px; margin-top:3px;">
+                        <div class="progress-fill" style="width:{{ task.progress_percentage }}%; background:{{ task.color }}44; border:1px solid {{ task.color }};"></div>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <a href="/task/{{ task.pk }}/" class="btn btn-secondary btn-sm">View Detail →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subtask mini breakdown -->
+            {% if task.subtasks.all %}
+            <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+                {% for st in task.subtasks.all %}
+                <div style="margin-bottom:6px;">
+                    <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:2px;">
+                        <span>{{ st.title }}</span>
+                        <span style="color:{{ task.color }};">{{ st.completion_percentage }}%</span>
+                    </div>
+                    <div class="progress-bar" style="height:5px;">
+                        <div class="progress-fill" style="width:{{ st.completion_percentage }}%; background:{{ task.color }};"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- All tasks bar chart -->
+    <div class="card">
+        <h2 style="font-size:1rem; font-weight:600; margin-bottom:16px;">📈 All Tasks Comparison</h2>
+        <div class="chart-container" style="height:260px;">
+            <canvas id="comparisonChart"></canvas>
+        </div>
+    </div>
+    {% else %}
+    <div class="card" style="text-align:center; padding:60px 24px;">
+        <div style="font-size:3rem; margin-bottom:16px;">📊</div>
+        <h2 style="margin-bottom:8px;">No tasks to analyze</h2>
+        <p style="color:var(--text-muted); margin-bottom:24px;">Create tasks and log daily progress to see your analytics</p>
+        <a href="/task/create/" class="btn btn-primary">＋ Create First Task</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const weekDates = {{ week_dates|safe }};
+const weekCompletion = {{ week_completion|safe }};
+const taskData = {{ task_data_json|safe }};
+
+// Weekly bar chart
+const weekCtx = document.getElementById('weeklyChart').getContext('2d');
+new Chart(weekCtx, {
+    type: 'bar',
+    data: {
+        labels: weekDates,
+        datasets: [{
+            label: 'Completion %',
+            data: weekCompletion,
+            backgroundColor: weekCompletion.map(v =>
+                v >= 80 ? '#22c55e88' : v >= 50 ? '#f59e0b88' : '#ef444488'
+            ),
+            borderColor: weekCompletion.map(v =>
+                v >= 80 ? '#22c55e' : v >= 50 ? '#f59e0b' : '#ef4444'
+            ),
+            borderWidth: 1.5,
+            borderRadius: 6,
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: { beginAtZero: true, max: 100, ticks: { color: '#8892a4', callback: v => v + '%' }, grid: { color: '#2e3256' } },
+            x: { ticks: { color: '#8892a4' }, grid: { display: false } }
+        },
+        plugins: { legend: { display: false } }
+    }
+});
+
+// Donut charts per task
+taskData.forEach(task => {
+    // find canvas by matching task title
+    const canvases = document.querySelectorAll('[id^="donut-"]');
+    canvases.forEach(canvas => {
+        if (!canvas.dataset.rendered) {
+            // match by index in DOM order vs taskData order
+        }
+    });
+});
+
+// render each donut
+document.querySelectorAll('[id^="donut-"]').forEach((canvas, idx) => {
+    if (idx >= taskData.length) return;
+    const t = taskData[idx];
+    new Chart(canvas.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+            datasets: [{
+                data: [t.completion, 100 - t.completion],
+                backgroundColor: [t.color, '#1a1d2e'],
+                borderWidth: 0,
+                borderRadius: 4,
+            }]
+        },
+        options: {
+            cutout: '72%',
+            responsive: false,
+            plugins: { legend: { display: false }, tooltip: { enabled: false } }
+        }
+    });
+});
+
+// Comparison grouped bar
+if (taskData.length > 0) {
+    const compCtx = document.getElementById('comparisonChart').getContext('2d');
+    new Chart(compCtx, {
+        type: 'bar',
+        data: {
+            labels: taskData.map(t => t.title),
+            datasets: [
+                {
+                    label: 'Completion %',
+                    data: taskData.map(t => t.completion),
+                    backgroundColor: taskData.map(t => t.color + 'cc'),
+                    borderColor: taskData.map(t => t.color),
+                    borderWidth: 1,
+                    borderRadius: 6,
+                },
+                {
+                    label: 'Time Elapsed %',
+                    data: taskData.map(t => t.progress),
+                    backgroundColor: 'rgba(99,102,241,0.2)',
+                    borderColor: '#6366f1',
+                    borderWidth: 1,
+                    borderRadius: 6,
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, max: 100, ticks: { color: '#8892a4', callback: v => v + '%' }, grid: { color: '#2e3256' } },
+                x: { ticks: { color: '#8892a4' }, grid: { display: false } }
+            },
+            plugins: {
+                legend: { labels: { color: '#8892a4', font: { size: 11 } } }
+            }
+        }
+    });
+}
+</script>
+{% endblock %}

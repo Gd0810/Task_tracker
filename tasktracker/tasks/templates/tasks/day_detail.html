@@ -1,0 +1,183 @@
+{% extends 'tasks/base.html' %}
+{% load task_extras %}
+
+{% block title %}{{ date|date:"M d, Y" }} — {{ task.title }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:680px;">
+    <!-- Header -->
+    <div style="margin-bottom:28px;">
+        <a href="/task/{{ task.pk }}/" style="color:var(--text-muted); text-decoration:none; font-size:0.85rem;">← Back to {{ task.title }}</a>
+        <div style="display:flex; align-items:center; gap:12px; margin-top:10px;">
+            <div style="width:16px; height:16px; border-radius:50%; background:{{ task.color }};"></div>
+            <h1 style="font-size:1.5rem; font-weight:700;">{{ date|date:"l, F j, Y" }}</h1>
+            {% if date == today %}
+            <span class="badge badge-active">Today</span>
+            {% endif %}
+        </div>
+        <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px; margin-left:28px;">{{ task.title }}</p>
+    </div>
+
+    <!-- Day summary -->
+    <div class="card" style="margin-bottom:20px; border:1px solid {{ task.color }}40;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div>
+                <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">Day Progress</div>
+            <div id="day-summary" style="font-size:1.8rem; font-weight:700; color:{{ task.color }};">
+                    0 / {{ subtasks.count }}
+                </div>
+            </div>
+            <div style="text-align:right;">
+                <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">Completion</div>
+                <div id="day-pct" style="font-size:1.8rem; font-weight:700; color:{{ task.color }};">0%</div>
+            </div>
+        </div>
+        <div class="progress-bar" style="margin-top:12px; height:10px;">
+            <div id="day-progress" class="progress-fill" style="width:0%; background:{{ task.color }};"></div>
+        </div>
+    </div>
+
+    <!-- Subtask Checkboxes -->
+    <div class="card">
+        <h2 style="font-size:1rem; font-weight:600; margin-bottom:16px;">📋 Subtasks</h2>
+
+        {% if subtasks %}
+        <div id="subtask-list">
+            {% for subtask in subtasks %}
+            {% with log=logs|get_item:subtask.id %}
+            <label class="custom-checkbox {% if log.completed %}checked{% endif %}" id="cb-wrap-{{ subtask.id }}" style="cursor:pointer;">
+                <input
+                    type="checkbox"
+                    id="cb-{{ subtask.id }}"
+                    data-subtask-id="{{ subtask.id }}"
+                    data-date="{{ date|date:'Y-m-d' }}"
+                    {% if log.completed %}checked{% endif %}
+                    onchange="toggleLog(this)"
+                >
+                <div class="cb-label">
+                    <div style="font-weight:500;">{{ subtask.title }}</div>
+                    {% if subtask.description %}
+                    <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">{{ subtask.description }}</div>
+                    {% endif %}
+                </div>
+                <div class="cb-status" id="cb-status-{{ subtask.id }}">
+                    {% if log.completed %}✅ Done{% else %}⬜ Pending{% endif %}
+                </div>
+            </label>
+            {% endwith %}
+            {% endfor %}
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:20px;">
+            <button onclick="markAll(true)" class="btn btn-primary btn-sm">✅ Mark All Done</button>
+            <button onclick="markAll(false)" class="btn btn-secondary btn-sm">⬜ Clear All</button>
+        </div>
+        {% else %}
+        <div style="text-align:center; padding:32px 0; color:var(--text-muted);">
+            <div style="font-size:2.5rem; margin-bottom:12px;">📭</div>
+            <p>No subtasks for this task.</p>
+            <a href="/task/{{ task.pk }}/subtask/add/" class="btn btn-primary" style="margin-top:12px;">＋ Add Subtask</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Navigation between days -->
+    <div style="display:flex; justify-content:space-between; margin-top:20px;">
+        {% with prev_date=date|previous_day %}
+        {% if prev_date and prev_date >= task.start_date %}
+        <a href="/task/{{ task.pk }}/day/{{ prev_date|date:'Y-m-d' }}/" class="btn btn-secondary">← {{ prev_date|date:"M d" }}</a>
+        {% else %}
+        <span></span>
+        {% endif %}
+        {% endwith %}
+
+        <a href="/task/{{ task.pk }}/" class="btn btn-secondary">📅 Calendar</a>
+
+        {% with next_date=date|next_day %}
+        {% if next_date and next_date <= task.end_date %}
+        <a href="/task/{{ task.pk }}/day/{{ next_date|date:'Y-m-d' }}/" class="btn btn-secondary">{{ next_date|date:"M d" }} →</a>
+        {% else %}
+        <span></span>
+        {% endif %}
+        {% endwith %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const CSRF_TOKEN = '{{ csrf_token }}';
+const TOTAL_SUBTASKS = {{ subtasks.count }};
+const TASK_COLOR = '{{ task.color }}';
+
+// Init counts from existing checkboxes
+function updateSummary() {
+    const checkboxes = document.querySelectorAll('#subtask-list input[type="checkbox"]');
+    let done = 0;
+    checkboxes.forEach(cb => { if (cb.checked) done++; });
+    const total = checkboxes.length;
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+    document.getElementById('day-summary').textContent = `${done} / ${total}`;
+    document.getElementById('day-pct').textContent = `${pct}%`;
+    document.getElementById('day-progress').style.width = `${pct}%`;
+}
+
+async function toggleLog(checkbox) {
+    const subtaskId = checkbox.dataset.subtaskId;
+    const date = checkbox.dataset.date;
+    const completed = checkbox.checked;
+    const wrap = document.getElementById(`cb-wrap-${subtaskId}`);
+    const status = document.getElementById(`cb-status-${subtaskId}`);
+
+    // Optimistic UI
+    if (completed) {
+        wrap.classList.add('checked');
+        status.textContent = '✅ Done';
+    } else {
+        wrap.classList.remove('checked');
+        status.textContent = '⬜ Pending';
+    }
+    updateSummary();
+
+    try {
+        const resp = await fetch('/api/toggle-log/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': CSRF_TOKEN,
+            },
+            body: JSON.stringify({ subtask_id: subtaskId, date: date, completed: completed })
+        });
+        const data = await resp.json();
+        if (!data.success) {
+            // Revert
+            checkbox.checked = !completed;
+            if (!completed) {
+                wrap.classList.add('checked');
+                status.textContent = '✅ Done';
+            } else {
+                wrap.classList.remove('checked');
+                status.textContent = '⬜ Pending';
+            }
+            updateSummary();
+        }
+    } catch(err) {
+        console.error('Failed to toggle log:', err);
+    }
+}
+
+async function markAll(state) {
+    const checkboxes = document.querySelectorAll('#subtask-list input[type="checkbox"]');
+    for (const cb of checkboxes) {
+        if (cb.checked !== state) {
+            cb.checked = state;
+            await toggleLog(cb);
+        }
+    }
+}
+
+// Initialize on load
+updateSummary();
+</script>
+{% endblock %}

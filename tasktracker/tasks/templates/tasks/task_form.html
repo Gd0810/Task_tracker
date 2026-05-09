@@ -1,0 +1,92 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}{{ title }} — TaskTracker{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:580px;">
+    <div style="margin-bottom:24px;">
+        <a href="/" style="color:var(--text-muted); text-decoration:none; font-size:0.85rem;">← Back to Dashboard</a>
+        <h1 style="margin-top:10px; font-size:1.5rem; font-weight:700;">{{ title }}</h1>
+    </div>
+
+    <div class="card">
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="alert alert-error">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}{{ error }}{% endfor %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label>Task Title *</label>
+                {{ form.title }}
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                {{ form.description }}
+            </div>
+
+            <div class="form-group">
+                <label>Color Tag</label>
+                <div style="display:flex; align-items:center; gap:12px;">
+                    {{ form.color }}
+                    <span style="font-size:0.85rem; color:var(--text-muted);">Pick a color to identify this task</span>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div class="form-group">
+                    <label>Start Date *</label>
+                    {{ form.start_date }}
+                </div>
+                <div class="form-group">
+                    <label>End Date *</label>
+                    {{ form.end_date }}
+                </div>
+            </div>
+
+            <div id="duration-preview" style="background:var(--surface2); border-radius:8px; padding:12px; margin-bottom:20px; font-size:0.88rem; color:var(--text-muted); display:none;">
+                📅 Duration: <span id="duration-text" style="color:var(--accent2); font-weight:600;"></span>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn btn-primary">{{ title }}</button>
+                <a href="{% if task %}/task/{{ task.pk }}/{% else %}/{% endif %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const startInput = document.querySelector('input[name="start_date"]');
+const endInput = document.querySelector('input[name="end_date"]');
+const preview = document.getElementById('duration-preview');
+const durationText = document.getElementById('duration-text');
+
+function updateDuration() {
+    if (!startInput.value || !endInput.value) { preview.style.display='none'; return; }
+    const s = new Date(startInput.value);
+    const e = new Date(endInput.value);
+    const days = Math.round((e - s) / (1000 * 60 * 60 * 24)) + 1;
+    if (days <= 0) { preview.style.display='none'; return; }
+    let label = `${days} days`;
+    if (days >= 30) {
+        const months = (days / 30).toFixed(1);
+        label += ` (~${months} months)`;
+    }
+    durationText.textContent = label;
+    preview.style.display = 'block';
+}
+
+startInput.addEventListener('change', updateDuration);
+endInput.addEventListener('change', updateDuration);
+updateDuration();
+</script>
+{% endblock %}
